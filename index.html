@@ -1,23 +1,23 @@
 
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MusicAI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10101c;color:white;font-family:Arial,sans-serif;padding:20px}
+body{margin:0;padding:18px;background:#10101c;color:white;font-family:Arial}
 header{text-align:center;padding:20px}
-h1{font-size:35px;color:#b78aff;margin:5px}
-p{color:#bbb}
+h1{color:#bd8cff;font-size:38px}
 .card{background:#202033;padding:18px;border-radius:18px;margin:15px 0}
 label{display:block;margin:14px 0 7px}
 input,select,textarea{width:100%;padding:13px;border:1px solid #49445f;border-radius:10px;background:#151525;color:white;font-size:16px}
-textarea{min-height:110px}
+textarea{min-height:100px}
 button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b5cf6,#d946ef);color:white;font-size:17px;font-weight:bold;margin-top:15px}
-.result{white-space:pre-wrap;line-height:1.6;color:#eee}
-footer{text-align:center;color:#888;padding:20px;font-size:12px}
+#status{white-space:pre-wrap;line-height:1.6;color:#eee}
+small{color:#aaa}
 </style>
 </head>
 <body>
@@ -29,8 +29,8 @@ footer{text-align:center;color:#888;padding:20px;font-size:12px}
 <div class="card">
 <h2>✨ Creează melodia ta</h2>
 
-<label>Despre ce să fie melodia?</label>
-<textarea id="tema" placeholder="Ex: O poveste de dragoste..."></textarea>
+<label>Tema melodiei</label>
+<textarea id="tema" placeholder="Despre ce să fie melodia?"></textarea>
 
 <label>Stil muzical</label>
 <select id="stil">
@@ -50,54 +50,50 @@ footer{text-align:center;color:#888;padding:20px;font-size:12px}
 <option>Voce masculină</option>
 </select>
 
-<label>Limba melodiei</label>
+<label>Limba</label>
 <select id="limba">
 <option>Română</option>
 <option>Engleză</option>
 <option>Română + Engleză</option>
 </select>
 
-<label>Versurile tale</label>
+<label>Versuri</label>
 <textarea id="versuri" placeholder="Scrie versurile aici..."></textarea>
 
-<button onclick="genereaza()">✨ Pregătește melodia</button>
+<button id="genereaza">🎵 Generează melodia</button>
 </div>
 
 <div class="card">
-<h2>🎧 Proiectul tău</h2>
-<div id="rezultat" class="result">Melodia ta va apărea aici.</div>
+<h2>🎧 Rezultatul tău</h2>
+<p id="status">Completează detaliile și apasă Generează melodia.</p>
+<audio id="player" controls hidden style="width:100%"></audio>
 </div>
-
-<div class="card">
-<h2>📚 Biblioteca mea</h2>
-<div id="biblioteca">Nu ai încă proiecte salvate.</div>
-</div>
-
-<footer>MusicAI © 2026 · Studio muzical AI</footer>
 
 <script>
-function genereaza(){
- const tema=document.getElementById("tema").value;
+const buton=document.getElementById("genereaza");
+
+buton.addEventListener("click",async()=>{
+ const tema=document.getElementById("tema").value.trim();
  const stil=document.getElementById("stil").value;
  const voce=document.getElementById("voce").value;
  const limba=document.getElementById("limba").value;
- const versuri=document.getElementById("versuri").value;
+ const versuri=document.getElementById("versuri").value.trim();
+ const status=document.getElementById("status");
+ const player=document.getElementById("player");
 
- if(!tema.trim()){
- alert("Scrie mai întâi despre ce vrei să fie melodia!");
- return;
+ if(!tema){
+   alert("Scrie tema melodiei!");
+   return;
  }
 
- const text="🎵 MUSICAI\n\nTema: "+tema+
- "\nStil: "+stil+
- "\nVoce: "+voce+
+ status.textContent="Am pregătit cererea ta.\n\nTema: "+tema+
+ "\nStil: "+stil+"\nVoce: "+voce+
  "\nLimba: "+limba+
- "\n\nVersuri:\n"+(versuri||"Nu ai adăugat versuri încă.")+
- "\n\nStatus: Proiect pregătit. Serverul AI audio nu este conectat încă.";
+ "\n\nVersuri: "+(versuri||"Nu ai adăugat versuri.")+
+ "\n\nMotorul AI audio nu este conectat încă. Urmează conectarea serverului de generare.";
 
- document.getElementById("rezultat").textContent=text;
- document.getElementById("biblioteca").textContent="🎵 "+tema+" — "+stil;
-}
+ player.hidden=true;
+});
 </script>
 </body>
 </html>
