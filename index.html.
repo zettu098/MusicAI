@@ -8,117 +8,158 @@
 <title>MusicAI</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#10101c;color:white;font-family:Arial,sans-serif;padding:20px}
-header{text-align:center;padding:20px}
-h1{font-size:35px;color:#b78aff;margin:5px}
-p{color:#bbb}
-.card{background:#202033;padding:18px;border-radius:18px;margin:15px 0}
-label{display:block;margin:14px 0 7px}
-input,select,textarea{width:100%;padding:13px;border:1px solid #49445f;border-radius:10px;background:#151525;color:white;font-size:16px}
-textarea{min-height:110px}
-button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b5cf6,#d946ef);color:white;font-size:17px;font-weight:bold;margin-top:15px}
-.result{white-space:pre-wrap;line-height:1.6;color:#eee}
-footer{text-align:center;color:#888;padding:20px;font-size:12px}
-#music-player{background:#211438;color:white;padding:20px;margin:15px 0;border-radius:18px;border:1px solid #7545a5}
+body{
+ margin:0;padding:20px;
+ font-family:Arial,sans-serif;
+ background:linear-gradient(145deg,#090713,#211039,#10091b);
+ color:white;
+}
+.container{max-width:650px;margin:auto}
+header{text-align:center;padding:20px 0}
+.logo{font-size:38px;font-weight:bold;color:#d9a5ff}
+header p{color:#c5b6d5}
+.card{
+ background:#211832;border:1px solid #49345f;
+ border-radius:18px;padding:18px;margin:16px 0;
+}
+h2{margin-top:0;color:#e3c2ff}
+label{display:block;margin:15px 0 7px;color:#dfc9f5}
+input,select,textarea{
+ width:100%;padding:13px;border-radius:10px;
+ border:1px solid #65477d;background:#130e20;
+ color:white;font-size:15px;
+}
+textarea{min-height:100px;resize:vertical}
+button{
+ width:100%;padding:14px;border:0;border-radius:12px;
+ background:linear-gradient(90deg,#9b42e8,#d04cae);
+ color:white;font-weight:bold;font-size:16px;
+ margin-top:14px;cursor:pointer;
+}
+button:active{opacity:.8}
+#status{color:#d9b8ff;line-height:1.5}
+audio{width:100%;margin-top:15px}
+.small{font-size:13px;color:#b9a9c9}
 </style>
 </head>
 <body>
-
+<div class="container">
 <header>
-<h1>🎵 MusicAI</h1>
-<p>Transformă ideile tale în muzică</p>
+ <div class="logo">🎵 MusicAI</div>
+ <p>Transformă ideile tale în muzică</p>
 </header>
 
-<div class="card">
-<h2>✨ Creează melodia ta</h2>
+<section class="card">
+<h2>🎧 Creează o melodie</h2>
 
-<label>Despre ce să fie melodia?</label>
-<textarea id="tema" placeholder="Ex: O poveste de dragoste..."></textarea>
+<label for="tema">Descrie melodia</label>
+<textarea id="tema" placeholder="Ex: Balkan Mix energic, cu acordeon, clarinet și bass puternic..."></textarea>
 
-<label>Stil muzical</label>
-<select id="stil">
-<option>Balkan Mix</option>
-<option>Manele</option>
-<option>Trap</option>
-<option>Pop</option>
-<option>Balkan + Trap</option>
-<option>Dance</option>
-<option>Oriental</option>
+<label for="gen">Gen muzical</label>
+<select id="gen">
+ <option>Balkan Mix</option>
+ <option>Manele</option>
+ <option>Oriental Trap</option>
+ <option>Trap</option>
+ <option>Pop</option>
+ <option>Balkan + Trap</option>
+ <option>Dance</option>
+ <option>Oriental</option>
 </select>
 
-<label>Voce</label>
+<label for="voce">Voce</label>
 <select id="voce">
-<option>Duet femeie + bărbat</option>
-<option>Voce feminină</option>
-<option>Voce masculină</option>
+ <option>Duet femeie + bărbat</option>
+ <option>Voce feminină</option>
+ <option>Voce masculină</option>
+ <option>Instrumental</option>
 </select>
 
-<label>Limba melodiei</label>
+<label for="limba">Limba melodiei</label>
 <select id="limba">
-<option>Română</option>
-<option>Engleză</option>
-<option>Română + Engleză</option>
+ <option>Română</option>
+ <option>Engleză</option>
+ <option>Română + Engleză</option>
 </select>
 
-<label>Versurile tale</label>
-<textarea id="versuri" placeholder="Scrie versurile aici..."></textarea>
+<label for="versuri">Versurile melodiei</label>
+<textarea id="versuri" placeholder="Scrie aici versurile tale..."></textarea>
 
 <button onclick="genereaza()">✨ Pregătește melodia</button>
-</div>
+<p id="status"></p>
+</section>
 
-<div class="card">
-<h2>🎧 Proiectul tău</h2>
-<div id="rezultat" class="result">Melodia ta va apărea aici.</div>
-</div>
-
-<div class="card">
-<h2>📚 Biblioteca mea</h2>
-<div id="biblioteca">Nu ai încă proiecte salvate.</div>
-</div>
-
-<div id="music-player">
+<section class="card">
 <h2>🎵 MusicAI Player</h2>
-<p id="player-status">Nicio melodie selectată</p>
-<input type="file" id="mp3-file" accept="audio/*">
-<audio id="audio-player" controls style="width:100%;margin-top:12px"></audio>
-<p>Poți asculta aici un fișier audio ales de pe telefon.</p>
-</div>
+<p class="small">Alege un fișier audio de pe telefon pentru a-l asculta.</p>
 
-<footer>MusicAI © 2026 · Studio muzical AI</footer>
+<input type="file" id="mp3-file" accept="audio/*">
+
+<audio id="audio-player" controls preload="metadata"></audio>
+
+<p id="audio-name" class="small">Nicio melodie selectată.</p>
+</section>
+
+<section class="card">
+<h2>📚 Biblioteca mea</h2>
+<div id="biblioteca" class="small">Melodiile pregătite vor apărea aici.</div>
+</section>
+
+</div>
 
 <script>
-function genereaza() {
- const tema=document.getElementById("tema").value;
- const stil=document.getElementById("stil").value;
- const voce=document.getElementById("voce").value;
- const limba=document.getElementById("limba").value;
- const versuri=document.getElementById("versuri").value;
+const audioInput=document.getElementById("mp3-file");
+const player=document.getElementById("audio-player");
+let audioUrl=null;
 
- if(!tema.trim()){
-  alert("Scrie mai întâi despre ce vrei să fie melodia!");
-  return;
- }
-
- const text="🎵 MUSICAI\n\nTema: "+tema+
- "\nStil: "+stil+
- "\nVoce: "+voce+
- "\nLimba: "+limba+
- "\n\nVersuri:\n"+(versuri||"Nu ai adăugat versuri încă.")+
- "\n\nStatus: Proiect pregătit. Generatorul AI audio nu este conectat încă.";
-
- document.getElementById("rezultat").textContent=text;
- document.getElementById("biblioteca").textContent="🎵 "+tema+" — "+stil;
-}
-
-document.getElementById("mp3-file").addEventListener("change",function(){
+audioInput.addEventListener("change",function(){
  const file=this.files[0];
  if(!file)return;
 
- const player=document.getElementById("audio-player");
- player.src=URL.createObjectURL(file);
- document.getElementById("player-status").textContent="Melodie selectată: "+file.name;
+ if(audioUrl)URL.revokeObjectURL(audioUrl);
+ audioUrl=URL.createObjectURL(file);
+ player.src=audioUrl;
+ document.getElementById("audio-name").textContent=
+ "Melodie selectată: "+file.name;
+ player.load();
 });
-</script>
 
+function genereaza(){
+ const tema=document.getElementById("tema").value.trim();
+ const gen=document.getElementById("gen").value;
+ const voce=document.getElementById("voce").value;
+ const limba=document.getElementById("limba").value;
+ const versuri=document.getElementById("versuri").value.trim();
+
+ if(!tema){
+  document.getElementById("status").textContent=
+  "Scrie mai întâi o descriere pentru melodie.";
+  return;
+ }
+
+ const proiect={
+  tema,gen,voce,limba,versuri,
+  data:new Date().toLocaleString("ro-RO")
+ };
+
+ const biblioteca=document.getElementById("biblioteca");
+ const item=document.createElement("div");
+ item.style.padding="12px 0";
+ item.style.borderBottom="1px solid #49345f";
+
+ const titlu=document.createElement("strong");
+ titlu.textContent=tema;
+
+ const detalii=document.createElement("p");
+ detalii.textContent=gen+" • "+voce+" • "+limba;
+
+ item.appendChild(titlu);
+ item.appendChild(detalii);
+ biblioteca.prepend(item);
+
+ document.getElementById("status").textContent=
+ "Proiectul a fost pregătit! Generatorul AI audio nu este încă conectat.";
+}
+</script>
 </body>
 </html>
