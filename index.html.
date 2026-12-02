@@ -1,4 +1,5 @@
-98
+
+
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -18,9 +19,11 @@ textarea{min-height:110px}
 button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b5cf6,#d946ef);color:white;font-size:17px;font-weight:bold;margin-top:15px}
 .result{white-space:pre-wrap;line-height:1.6;color:#eee}
 footer{text-align:center;color:#888;padding:20px;font-size:12px}
+#music-player{background:#211438;color:white;padding:20px;margin:15px 0;border-radius:18px;border:1px solid #7545a5}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🎵 MusicAI</h1>
 <p>Transformă ideile tale în muzică</p>
@@ -73,10 +76,18 @@ footer{text-align:center;color:#888;padding:20px;font-size:12px}
 <div id="biblioteca">Nu ai încă proiecte salvate.</div>
 </div>
 
+<div id="music-player">
+<h2>🎵 MusicAI Player</h2>
+<p id="player-status">Nicio melodie selectată</p>
+<input type="file" id="mp3-file" accept="audio/*">
+<audio id="audio-player" controls style="width:100%;margin-top:12px"></audio>
+<p>Poți asculta aici un fișier audio ales de pe telefon.</p>
+</div>
+
 <footer>MusicAI © 2026 · Studio muzical AI</footer>
 
 <script>
-function genereaza()function genereaza() {{
+function genereaza() {
  const tema=document.getElementById("tema").value;
  const stil=document.getElementById("stil").value;
  const voce=document.getElementById("voce").value;
@@ -84,8 +95,8 @@ function genereaza()function genereaza() {{
  const versuri=document.getElementById("versuri").value;
 
  if(!tema.trim()){
- alert("Scrie mai întâi despre ce vrei să fie melodia!");
- return;
+  alert("Scrie mai întâi despre ce vrei să fie melodia!");
+  return;
  }
 
  const text="🎵 MUSICAI\n\nTema: "+tema+
@@ -93,32 +104,21 @@ function genereaza()function genereaza() {{
  "\nVoce: "+voce+
  "\nLimba: "+limba+
  "\n\nVersuri:\n"+(versuri||"Nu ai adăugat versuri încă.")+
- "\n\nStatus: Proiect pregătit. Serverul AI audio nu este conectat încă.";
+ "\n\nStatus: Proiect pregătit. Generatorul AI audio nu este conectat încă.";
 
  document.getElementById("rezultat").textContent=text;
  document.getElementById("biblioteca").textContent="🎵 "+tema+" — "+stil;
 }
+
+document.getElementById("mp3-file").addEventListener("change",function(){
+ const file=this.files[0];
+ if(!file)return;
+
+ const player=document.getElementById("audio-player");
+ player.src=URL.createObjectURL(file);
+ document.getElementById("player-status").textContent="Melodie selectată: "+file.name;
+});
 </script>
+
 </body>
-<div id="music-player" style="
-  background:#211438;
-  color:white;
-  padding:20px;
-  margin:20px;
-  border-radius:18px;
-  font-family:Arial;
-  border:1px solid #7545a5;
-">
-  <h2>🎵 MusicAI Player</h2>
-  <p id="player-status">Nicio melodie selectată</p>
-
-  <audio id="audio-player" controls style="width:100%">
-  </audio>
-
-  <p style="font-size:13px;color:#cbb8e8">
-    Aici vei putea asculta melodiile generate de MusicAI.
-  </p>
-</div>
-
 </html>
-<audio id="audio-player" controls style="width:100%">
