@@ -1,4 +1,4 @@
-8
+98
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -76,7 +76,7 @@ footer{text-align:center;color:#888;padding:20px;font-size:12px}
 <footer>MusicAI © 2026 · Studio muzical AI</footer>
 
 <script>
-function genereaza(){
+function genereaza()function genereaza() {{
  const tema=document.getElementById("tema").value;
  const stil=document.getElementById("stil").value;
  const voce=document.getElementById("voce").value;
