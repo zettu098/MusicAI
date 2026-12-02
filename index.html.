@@ -1,4 +1,4 @@
-
+8
 <!DOCTYPE html>
 <html lang="ro">
 <head>
@@ -121,3 +121,4 @@ function genereaza(){
 </div>
 
 </html>
+<audio id="audio-player" controls style="width:100%">
