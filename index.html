@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MusicAI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#10101c;color:white;font-family:Arial,sans-serif;padding:20px}
+header{text-align:center;padding:20px}
+h1{font-size:35px;color:#b78aff;margin:5px}
+p{color:#bbb}
+.card{background:#202033;padding:18px;border-radius:18px;margin:15px 0}
+label{display:block;margin:14px 0 7px}
+input,select,textarea{width:100%;padding:13px;border:1px solid #49445f;border-radius:10px;background:#151525;color:white;font-size:16px}
+textarea{min-height:110px}
+button{width:100%;padding:15px;border:0;border-radius:12px;background:linear-gradient(90deg,#8b5cf6,#d946ef);color:white;font-size:17px;font-weight:bold;margin-top:15px}
+.result{white-space:pre-wrap;line-height:1.6;color:#eee}
+footer{text-align:center;color:#888;padding:20px;font-size:12px}
+</style>
+</head>
+<body>
+<header>
+<h1>🎵 MusicAI</h1>
+<p>Transformă ideile tale în muzică</p>
+</header>
+
+<div class="card">
+<h2>✨ Creează melodia ta</h2>
+
+<label>Despre ce să fie melodia?</label>
+<textarea id="tema" placeholder="Ex: O poveste de dragoste..."></textarea>
+
+<label>Stil muzical</label>
+<select id="stil">
+<option>Balkan Mix</option>
+<option>Manele</option>
+<option>Trap</option>
+<option>Pop</option>
+<option>Balkan + Trap</option>
+<option>Dance</option>
+<option>Oriental</option>
+</select>
+
+<label>Voce</label>
+<select id="voce">
+<option>Duet femeie + bărbat</option>
+<option>Voce feminină</option>
+<option>Voce masculină</option>
+</select>
+
+<label>Limba melodiei</label>
+<select id="limba">
+<option>Română</option>
+<option>Engleză</option>
+<option>Română + Engleză</option>
+</select>
+
+<label>Versurile tale</label>
+<textarea id="versuri" placeholder="Scrie versurile aici..."></textarea>
+
+<button onclick="genereaza()">✨ Pregătește melodia</button>
+</div>
+
+<div class="card">
+<h2>🎧 Proiectul tău</h2>
+<div id="rezultat" class="result">Melodia ta va apărea aici.</div>
+</div>
+
+<div class="card">
+<h2>📚 Biblioteca mea</h2>
+<div id="biblioteca">Nu ai încă proiecte salvate.</div>
+</div>
+
+<footer>MusicAI © 2026 · Studio muzical AI</footer>
+
+<script>
+function genereaza(){
+ const tema=document.getElementById("tema").value;
+ const stil=document.getElementById("stil").value;
+ const voce=document.getElementById("voce").value;
+ const limba=document.getElementById("limba").value;
+ const versuri=document.getElementById("versuri").value;
+
+ if(!tema.trim()){
+ alert("Scrie mai întâi despre ce vrei să fie melodia!");
+ return;
+ }
+
+ const text="🎵 MUSICAI\n\nTema: "+tema+
+ "\nStil: "+stil+
+ "\nVoce: "+voce+
+ "\nLimba: "+limba+
+ "\n\nVersuri:\n"+(versuri||"Nu ai adăugat versuri încă.")+
+ "\n\nStatus: Proiect pregătit. Serverul AI audio nu este conectat încă.";
+
+ document.getElementById("rezultat").textContent=text;
+ document.getElementById("biblioteca").textContent="🎵 "+tema+" — "+stil;
+}
+</script>
+</body>
+</html>
