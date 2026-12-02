@@ -100,4 +100,24 @@ function genereaza(){
 }
 </script>
 </body>
+<div id="music-player" style="
+  background:#211438;
+  color:white;
+  padding:20px;
+  margin:20px;
+  border-radius:18px;
+  font-family:Arial;
+  border:1px solid #7545a5;
+">
+  <h2>🎵 MusicAI Player</h2>
+  <p id="player-status">Nicio melodie selectată</p>
+
+  <audio id="audio-player" controls style="width:100%">
+  </audio>
+
+  <p style="font-size:13px;color:#cbb8e8">
+    Aici vei putea asculta melodiile generate de MusicAI.
+  </p>
+</div>
+
 </html>
